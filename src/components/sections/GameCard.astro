@@ -1,5 +1,6 @@
 ---
 import StatusBadge from '@/components/ui/StatusBadge.astro';
+import { withBase } from '@/lib/url';
 import type { Game } from '@/types/content';
 
 export interface Props {
@@ -12,7 +13,7 @@ const { game } = Astro.props;
 <article class="border-border bg-bg-alt flex flex-col overflow-hidden rounded-xl border">
   <div class="bg-bg relative aspect-video w-full overflow-hidden">
     <img
-      src={game.image}
+      src={withBase(game.image)}
       alt={game.imageAlt}
       width="640"
       height="360"

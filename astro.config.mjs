@@ -2,8 +2,12 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
+const site = process.env.ASTRO_SITE || 'https://reward-economy-platform.example';
+const base = process.env.ASTRO_BASE || '/';
+
 export default defineConfig({
-  site: 'https://reward-economy-platform.example',
+  site,
+  base,
   output: 'static',
   integrations: [sitemap()],
   vite: {
