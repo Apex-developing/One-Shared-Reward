@@ -1,0 +1,232 @@
+---
+import Card from '@/components/ui/Card.astro';
+import Section from '@/components/ui/Section.astro';
+---
+
+<Section
+  id="economic-loop"
+  eyebrow="Economic Loop"
+  title="Value Converges Into One Global Reward Hub"
+  description="Individual games retain separate revenue and gameplay ledgers, while economic value flows into one shared Reward Pool rather than fragmented per-game tokens."
+  altBackground
+>
+  <Card padding="lg" class="overflow-hidden">
+    <div class="grid items-center gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <svg
+          viewBox="0 0 680 320"
+          class="w-full"
+          role="img"
+          aria-label="Economic loop diagram: three gaming platforms generate settled ad revenue flowing to the central Reward Hub, which allocates 95% to Contribution Rewards and 5% to Lucky Rewards"
+        >
+          <!-- Left: Platforms -->
+          <g>
+            <rect
+              x="20"
+              y="26"
+              width="168"
+              height="62"
+              rx="12"
+              fill="#11182B"
+              stroke="#8979EE"
+              stroke-width="1.5"
+            />
+            <text
+              x="104"
+              y="53"
+              text-anchor="middle"
+              fill="#F5F6FC"
+              font-size="13"
+              font-weight="600"
+            >
+              Puzzle &amp; Logic
+            </text>
+            <text x="104" y="72" text-anchor="middle" fill="#A6B1C6" font-size="11">
+              Ad Revenue + Points
+            </text>
+
+            <rect
+              x="20"
+              y="128"
+              width="168"
+              height="62"
+              rx="12"
+              fill="#11182B"
+              stroke="#5CCDBB"
+              stroke-width="1.5"
+            />
+            <text
+              x="104"
+              y="155"
+              text-anchor="middle"
+              fill="#F5F6FC"
+              font-size="13"
+              font-weight="600"
+            >
+              Trivia &amp; Quiz
+            </text>
+            <text x="104" y="174" text-anchor="middle" fill="#A6B1C6" font-size="11">
+              Ad Revenue + Points
+            </text>
+
+            <rect
+              x="20"
+              y="230"
+              width="168"
+              height="62"
+              rx="12"
+              fill="#11182B"
+              stroke="#E5BB70"
+              stroke-width="1.5"
+            />
+            <text
+              x="104"
+              y="257"
+              text-anchor="middle"
+              fill="#F5F6FC"
+              font-size="13"
+              font-weight="600"
+            >
+              Incremental &amp; Casual
+            </text>
+            <text x="104" y="276" text-anchor="middle" fill="#A6B1C6" font-size="11">
+              Ad Revenue + Points
+            </text>
+          </g>
+
+          <!-- Flow connectors -->
+          <path
+            d="M188 57 C245 57, 250 159, 286 159"
+            stroke="#8979EE"
+            stroke-width="2"
+            fill="none"
+          />
+          <path d="M188 159 L286 159" stroke="#5CCDBB" stroke-width="2.5" fill="none" />
+          <path
+            d="M188 261 C245 261, 250 159, 286 159"
+            stroke="#E5BB70"
+            stroke-width="2"
+            fill="none"
+          />
+
+          <!-- Center: Reward Hub -->
+          <polygon
+            points="350,86 414,123 414,195 350,232 286,195 286,123"
+            fill="#202D46"
+            stroke="#5CCDBB"
+            stroke-width="2.5"
+          />
+          <text
+            x="350"
+            y="152"
+            text-anchor="middle"
+            fill="#F5F6FC"
+            font-size="14"
+            font-weight="700"
+          >
+            Reward Hub
+          </text>
+          <text x="350" y="172" text-anchor="middle" fill="#5CCDBB" font-size="11">
+            75% Settled Pool
+          </text>
+
+          <!-- Outgoing flows -->
+          <path
+            d="M414 159 C455 159, 455 95, 496 95"
+            stroke="#5CCDBB"
+            stroke-width="2.5"
+            fill="none"
+          />
+          <path
+            d="M414 159 C455 159, 455 224, 496 224"
+            stroke="#E5BB70"
+            stroke-width="2.5"
+            fill="none"
+          />
+
+          <!-- Right: Outputs -->
+          <rect
+            x="496"
+            y="54"
+            width="164"
+            height="82"
+            rx="12"
+            fill="#11182B"
+            stroke="#5CCDBB"
+            stroke-width="1.5"
+          />
+          <text x="578" y="84" text-anchor="middle" fill="#5CCDBB" font-size="13" font-weight="700">
+            95% Contribution
+          </text>
+          <text x="578" y="105" text-anchor="middle" fill="#A6B1C6" font-size="11">
+            Weighted by game share
+          </text>
+          <text x="578" y="121" text-anchor="middle" fill="#A6B1C6" font-size="11">
+            &amp; valid Reward Points
+          </text>
+
+          <rect
+            x="496"
+            y="183"
+            width="164"
+            height="82"
+            rx="12"
+            fill="#11182B"
+            stroke="#E5BB70"
+            stroke-width="1.5"
+          />
+          <text
+            x="578"
+            y="213"
+            text-anchor="middle"
+            fill="#E5BB70"
+            font-size="13"
+            font-weight="700"
+          >
+            5% Lucky Rewards
+          </text>
+          <text x="578" y="234" text-anchor="middle" fill="#A6B1C6" font-size="11">
+            2.5% · 1.5% · 1.0%
+          </text>
+          <text x="578" y="250" text-anchor="middle" fill="#A6B1C6" font-size="11">
+            7-day claim window
+          </text>
+        </svg>
+      </div>
+
+      <div class="space-y-4 lg:col-span-5">
+        <h3 class="text-xl font-bold">Why One Shared Economy?</h3>
+        <p class="text-text-secondary text-sm leading-relaxed">
+          Different game genres serve different player habits—puzzle games drive longer retention,
+          quizzes create daily return streaks, and incremental titles generate frequent sessions.
+        </p>
+        <ul class="text-text-secondary space-y-2.5 text-sm">
+          <li class="flex items-start gap-2.5">
+            <span class="bg-primary mt-1.5 h-2 w-2 shrink-0 rounded-full" aria-hidden="true"></span>
+            <span>
+              <strong class="text-text-primary">Unified Identity:</strong> Players hold one Reward
+              Points balance and one token balance across all titles.
+            </span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span
+              class="bg-secondary mt-1.5 h-2 w-2 shrink-0 rounded-full"
+              aria-hidden="true"
+            ></span>
+            <span>
+              <strong class="text-text-primary">Separate Accounting:</strong> Ad impressions and
+              valid gameplay points are recorded in independent ledgers.
+            </span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="bg-gold mt-1.5 h-2 w-2 shrink-0 rounded-full" aria-hidden="true"></span>
+            <span>
+              <strong class="text-text-primary">Revenue-Backed Pool:</strong> Seasonal issuance
+              scales strictly with settled advertising revenue.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </Card>
+</Section>

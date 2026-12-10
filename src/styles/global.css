@@ -92,3 +92,20 @@
     radial-gradient(circle at 20% 20%, rgba(137, 121, 238, 0.12), transparent 45%),
     radial-gradient(circle at 80% 10%, rgba(92, 205, 187, 0.09), transparent 40%);
 }
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero-copy] {
+    animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}

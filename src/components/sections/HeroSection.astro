@@ -1,0 +1,445 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { HEX_COIN_DESCRIPTORS } from '@/content/rewards';
+import { GAMING_PLATFORMS } from '@/content/platforms';
+import { HERO_CONTENT } from '@/content/site';
+---
+
+<section id="top" class="hex-grid-backdrop relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24">
+  <Container>
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Left Column: Positioning & CTAs -->
+      <div class="lg:col-span-5" data-hero-copy>
+        <p class="text-secondary mb-4 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase">
+          <span class="bg-secondary h-1.5 w-1.5 rounded-full" aria-hidden="true"></span>
+          {HERO_CONTENT.eyebrow}
+        </p>
+
+        <h1 class="text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl lg:text-[3.25rem]">
+          {HERO_CONTENT.headlineLine1}
+          <span class="text-primary block">{HERO_CONTENT.headlineLine2}</span>
+        </h1>
+
+        <p class="text-text-secondary mt-5 max-w-xl text-base leading-relaxed sm:text-lg">
+          {HERO_CONTENT.description}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <Button
+            href={HERO_CONTENT.primaryCta.href}
+            variant="primary"
+            size="lg"
+            dataEvent="hero_primary_cta"
+          >
+            {HERO_CONTENT.primaryCta.label}
+            <Icon name="arrow-right" size={18} />
+          </Button>
+          <Button
+            href={HERO_CONTENT.secondaryCta.href}
+            variant="secondary"
+            size="lg"
+            dataEvent="hero_secondary_cta"
+          >
+            {HERO_CONTENT.secondaryCta.label}
+          </Button>
+        </div>
+
+        <!-- Key Model Snapshot -->
+        <dl class="border-border/80 mt-10 grid grid-cols-3 gap-4 border-t pt-6">
+          <div>
+            <dt class="text-text-secondary text-xs">Reward Pool</dt>
+            <dd class="font-display text-secondary mt-1 text-xl font-bold tabular-nums sm:text-2xl">
+              75%
+            </dd>
+          </div>
+          <div>
+            <dt class="text-text-secondary text-xs">Contribution</dt>
+            <dd class="font-display text-primary mt-1 text-xl font-bold tabular-nums sm:text-2xl">
+              95%
+            </dd>
+          </div>
+          <div>
+            <dt class="text-text-secondary text-xs">Lucky Tiers</dt>
+            <dd class="font-display text-gold mt-1 text-xl font-bold tabular-nums sm:text-2xl">
+              5%
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Right Column: Procedural 3D Scene + Accessible Fallback & Inspector -->
+      <div class="lg:col-span-7">
+        <div
+          class="border-border bg-bg-alt relative overflow-hidden rounded-3xl border shadow-2xl"
+          aria-label="Interactive visualization of gaming platforms feeding advertising revenue into the central Reward Hub and releasing four seasonal reward coins"
+        >
+          <!-- Top status bar -->
+          <div class="border-border/80 bg-surface/70 flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="bg-secondary h-2 w-2 rounded-full" aria-hidden="true"></span>
+              <span class="text-text-secondary font-medium" data-scene-state-label>
+                Ecosystem Architecture · Procedural 3D
+              </span>
+            </div>
+            <button
+              type="button"
+              id="scene-replay-btn"
+              class="text-text-secondary hover:text-text-primary focus-visible:outline-primary inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium transition-colors focus-visible:outline-2"
+            >
+              <Icon name="replay" size={14} />
+              Replay Flow
+            </button>
+          </div>
+
+          <!-- Viewport Container -->
+          <div class="relative h-[340px] w-full sm:h-[420px] lg:h-[470px]">
+            <!-- WebGL Canvas Target -->
+            <div id="ecosystem-3d-canvas-host" class="absolute inset-0 h-full w-full"></div>
+
+            <!-- Projected HTML Labels Overlay (updated dynamically when 3D is active) -->
+            <div
+              id="ecosystem-3d-labels"
+              class="pointer-events-none absolute inset-0 overflow-hidden"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Static Accessible Fallback (visible until WebGL mounts or if WebGL is unavailable) -->
+            <div
+              id="ecosystem-3d-fallback"
+              class="bg-bg-alt/95 absolute inset-0 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-300"
+            >
+              <svg
+                viewBox="0 0 520 300"
+                class="h-full max-h-[270px] w-full max-w-[480px]"
+                role="img"
+                aria-label="Diagram showing three gaming platform hexes connected by energy lines to a central Reward Hub and four reward coin categories"
+              >
+                <defs>
+                  <linearGradient id="flowA" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#8979EE" stop-opacity="0.9" />
+                    <stop offset="100%" stop-color="#5CCDBB" stop-opacity="0.9" />
+                  </linearGradient>
+                </defs>
+                <!-- Energy Paths -->
+                <path
+                  d="M120 215 Q190 190 260 165"
+                  stroke="url(#flowA)"
+                  stroke-width="3"
+                  fill="none"
+                />
+                <path d="M400 215 Q330 190 260 165" stroke="#5CCDBB" stroke-width="3" fill="none" />
+                <path d="M260 65 L260 155" stroke="#E5BB70" stroke-width="3" fill="none" />
+
+                <!-- Platform 3 (Top) -->
+                <polygon
+                  points="260,32 292,50 292,86 260,104 228,86 228,50"
+                  fill="#182238"
+                  stroke="#E5BB70"
+                  stroke-width="2"
+                />
+                <text x="260" y="24" text-anchor="middle" fill="#A6B1C6" font-size="11">
+                  Platform 3
+                </text>
+
+                <!-- Platform 1 (Bottom Left) -->
+                <polygon
+                  points="110,185 142,203 142,239 110,257 78,239 78,203"
+                  fill="#182238"
+                  stroke="#8979EE"
+                  stroke-width="2"
+                />
+                <text x="110" y="275" text-anchor="middle" fill="#A6B1C6" font-size="11">
+                  Platform 1
+                </text>
+
+                <!-- Platform 2 (Bottom Right) -->
+                <polygon
+                  points="410,185 442,203 442,239 410,257 378,239 378,203"
+                  fill="#182238"
+                  stroke="#5CCDBB"
+                  stroke-width="2"
+                />
+                <text x="410" y="275" text-anchor="middle" fill="#A6B1C6" font-size="11">
+                  Platform 2
+                </text>
+
+                <!-- Central Reward Hub -->
+                <polygon
+                  points="260,124 298,146 298,190 260,212 222,190 222,146"
+                  fill="#202D46"
+                  stroke="#5CCDBB"
+                  stroke-width="2.5"
+                />
+                <circle
+                  cx="260"
+                  cy="168"
+                  r="14"
+                  fill="#8979EE"
+                  fill-opacity="0.7"
+                  stroke="#5CCDBB"
+                  stroke-width="2"
+                />
+                <text
+                  x="260"
+                  y="232"
+                  text-anchor="middle"
+                  fill="#F5F6FC"
+                  font-size="12"
+                  font-weight="600"
+                >
+                  Reward Hub
+                </text>
+
+                <!-- 4 Coins above/beside Hub -->
+                <circle cx="176" cy="96" r="14" fill="#182238" stroke="#5CCDBB" stroke-width="2" />
+                <text x="176" y="122" text-anchor="middle" fill="#5CCDBB" font-size="10">
+                  95%
+                </text>
+                <circle cx="344" cy="96" r="14" fill="#182238" stroke="#E5BB70" stroke-width="2" />
+                <text x="344" y="122" text-anchor="middle" fill="#E5BB70" font-size="10">
+                  2.5%
+                </text>
+                <circle cx="384" cy="128" r="13" fill="#182238" stroke="#C2CDE0" stroke-width="2" />
+                <text x="384" y="152" text-anchor="middle" fill="#C2CDE0" font-size="10">
+                  1.5%
+                </text>
+                <circle cx="136" cy="128" r="13" fill="#182238" stroke="#C98B5B" stroke-width="2" />
+                <text x="136" y="152" text-anchor="middle" fill="#C98B5B" font-size="10">
+                  1.0%
+                </text>
+              </svg>
+              <p class="text-text-secondary mt-2 text-xs">
+                Static ecosystem view — select a platform or reward tier below to inspect details.
+              </p>
+            </div>
+          </div>
+
+          <!-- Keyboard-accessible selector & HTML inspection panel -->
+          <div class="border-border/80 bg-surface/90 border-t p-4">
+            <div
+              class="flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label="Inspect ecosystem nodes"
+            >
+              {GAMING_PLATFORMS.map((platform) => (
+                <button
+                  type="button"
+                  data-inspect-platform={platform.id}
+                  class="border-border bg-bg-alt text-text-secondary hover:border-primary/60 hover:text-text-primary focus-visible:outline-primary cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2"
+                >
+                  {platform.name}
+                </button>
+              ))}
+              {HEX_COIN_DESCRIPTORS.map((coin) => (
+                <button
+                  type="button"
+                  data-inspect-coin={coin.id}
+                  class="border-border bg-bg-alt text-text-secondary hover:border-gold/60 hover:text-text-primary focus-visible:outline-primary cursor-pointer rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2"
+                >
+                  {coin.label}
+                </button>
+              ))}
+            </div>
+
+            <div
+              id="ecosystem-inspector-panel"
+              class="border-border/60 bg-bg-alt/80 mt-3 rounded-xl border px-3.5 py-2.5 text-xs"
+              aria-live="polite"
+            >
+              <p class="text-text-primary font-medium">
+                Select a Platform Hex or Reward Coin above (or in the 3D scene) to inspect its role.
+              </p>
+              <p class="text-text-secondary mt-1">
+                Three gaming platforms stream settled ad revenue into the central Reward Hub,
+                releasing Contribution Rewards (95%) and three Lucky Reward tiers (5%).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  import type { EcosystemAnimationState } from '@/components/3d/Animations/EcosystemStateMachine';
+  import type { EcosystemScene, ProjectedLabelPoint } from '@/components/3d/EcosystemScene';
+  import { HEX_COIN_DESCRIPTORS, type HexCoinVariantId } from '@/content/rewards';
+  import { GAMING_PLATFORMS } from '@/content/platforms';
+
+  const host = document.getElementById('ecosystem-3d-canvas-host');
+  const fallback = document.getElementById('ecosystem-3d-fallback');
+  const labelsHost = document.getElementById('ecosystem-3d-labels');
+  const stateLabel = document.getElementById('scene-state-label');
+  const replayBtn = document.getElementById('scene-replay-btn');
+  const inspectorPanel = document.getElementById('ecosystem-inspector-panel');
+
+  const STATE_NAMES: Record<EcosystemAnimationState, string> = {
+    IDLE: 'Ready · Ecosystem Idle',
+    PLATFORMS_ACTIVE: 'Step 1 · Platforms Active',
+    REVENUE_FLOW: 'Step 2 · Revenue Flowing to Hub',
+    HUB_CHARGING: 'Step 3 · Reward Hub Charging',
+    HUB_OPENING: 'Step 4 · Reward Hub Opening',
+    COIN_EMERGENCE: 'Step 5 · Releasing Reward Coins',
+    REWARDS_DISPLAYED: 'Complete · Seasonal Rewards Ready',
+  };
+
+  let sceneInstance: EcosystemScene | null = null;
+
+  function renderInspectorForPlatform(platformId: string) {
+    if (!inspectorPanel) return;
+    const platform = GAMING_PLATFORMS.find((p) => p.id === platformId);
+    if (!platform) return;
+
+    const gamesList = platform.games.map((g) => g.name).join(', ');
+    inspectorPanel.replaceChildren();
+
+    const title = document.createElement('p');
+    title.className = 'text-text-primary font-semibold';
+    title.textContent = `${platform.name} · ${platform.games.length} Games`;
+
+    const desc = document.createElement('p');
+    desc.className = 'text-text-secondary mt-1';
+    desc.textContent = `${platform.description} Titles: ${gamesList}.`;
+
+    inspectorPanel.append(title, desc);
+  }
+
+  function renderInspectorForCoin(coinId: HexCoinVariantId) {
+    if (!inspectorPanel) return;
+    const coin = HEX_COIN_DESCRIPTORS.find((c) => c.id === coinId);
+    if (!coin) return;
+
+    inspectorPanel.replaceChildren();
+
+    const title = document.createElement('p');
+    title.className = 'text-text-primary font-semibold';
+    title.textContent = `${coin.label} · ${coin.shareLabel}`;
+
+    const desc = document.createElement('p');
+    desc.className = 'text-text-secondary mt-1';
+    desc.textContent = coin.description;
+
+    inspectorPanel.append(title, desc);
+  }
+
+  function renderProjectedLabels(platforms: ProjectedLabelPoint[], coins: ProjectedLabelPoint[]) {
+    if (!labelsHost) return;
+    labelsHost.replaceChildren();
+
+    for (const p of platforms) {
+      if (!p.visible) continue;
+      const chip = document.createElement('div');
+      chip.className =
+        'absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-border/80 bg-bg/85 px-2 py-0.5 text-[10px] font-medium text-text-primary backdrop-blur-sm whitespace-nowrap';
+      chip.style.left = `${p.xPercent}%`;
+      chip.style.top = `${p.yPercent}%`;
+      chip.textContent = p.label;
+      labelsHost.appendChild(chip);
+    }
+
+    for (const c of coins) {
+      if (!c.visible) continue;
+      const chip = document.createElement('div');
+      chip.className =
+        'absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/45 bg-surface/90 px-2 py-0.5 text-[10px] font-semibold text-text-primary backdrop-blur-sm whitespace-nowrap';
+      chip.style.left = `${c.xPercent}%`;
+      chip.style.top = `${c.yPercent}%`;
+      chip.textContent = c.sublabel
+        ? `${c.label} (${c.sublabel.replace(' of Reward Pool', '')})`
+        : c.label;
+      labelsHost.appendChild(chip);
+    }
+  }
+
+  function highlightActiveInspectorButtons(platformId: string | null, coinId: string | null) {
+    document.querySelectorAll<HTMLButtonElement>('[data-inspect-platform]').forEach((btn) => {
+      const active = btn.dataset.inspectPlatform === platformId;
+      btn.classList.toggle('border-primary', active);
+      btn.classList.toggle('text-text-primary', active);
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-inspect-coin]').forEach((btn) => {
+      const active = btn.dataset.inspectCoin === coinId;
+      btn.classList.toggle('border-gold', active);
+      btn.classList.toggle('text-text-primary', active);
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-inspect-platform]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.inspectPlatform ?? null;
+      if (!id) return;
+      renderInspectorForPlatform(id);
+      highlightActiveInspectorButtons(id, null);
+      sceneInstance?.selectPlatform(id);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-inspect-coin]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = (btn.dataset.inspectCoin as HexCoinVariantId | undefined) ?? null;
+      if (!id) return;
+      renderInspectorForCoin(id);
+      highlightActiveInspectorButtons(null, id);
+      sceneInstance?.selectCoin(id);
+    });
+  });
+
+  replayBtn?.addEventListener('click', () => {
+    sceneInstance?.replay();
+  });
+
+  async function init3DScene() {
+    if (!host) return;
+    try {
+      const { EcosystemScene } = await import('@/components/3d/EcosystemScene');
+      sceneInstance = new EcosystemScene(host, {
+        onStateChange: (state) => {
+          if (stateLabel) {
+            stateLabel.textContent = STATE_NAMES[state];
+          }
+        },
+        onPlatformSelect: (platformId) => {
+          if (platformId) {
+            renderInspectorForPlatform(platformId);
+            highlightActiveInspectorButtons(platformId, null);
+          }
+        },
+        onCoinSelect: (coinId) => {
+          if (coinId) {
+            renderInspectorForCoin(coinId);
+            highlightActiveInspectorButtons(null, coinId);
+          }
+        },
+        onLabelsUpdate: (platforms, coins) => {
+          renderProjectedLabels(platforms, coins);
+        },
+        onFallback: () => {
+          fallback?.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+        },
+      });
+
+      // Hide static fallback smoothly once WebGL renders cleanly
+      fallback?.classList.add('opacity-0', 'pointer-events-none');
+      window.setTimeout(() => {
+        fallback?.classList.add('hidden');
+      }, 320);
+    } catch {
+      // WebGL unavailable or failed — static fallback remains active and accessible
+      if (stateLabel) {
+        stateLabel.textContent = 'Ecosystem Architecture · Static View';
+      }
+    }
+  }
+
+  // Load 3D bundle asynchronously without blocking initial page rendering
+  if (typeof window !== 'undefined') {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(() => void init3DScene(), { timeout: 600 });
+    } else {
+      globalThis.setTimeout(() => void init3DScene(), 50);
+    }
+  }
+</script>

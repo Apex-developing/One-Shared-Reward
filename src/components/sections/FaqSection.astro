@@ -1,0 +1,71 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Section from '@/components/ui/Section.astro';
+import { FAQ_ITEMS } from '@/content/faq';
+---
+
+<Section
+  id="faq"
+  eyebrow="FAQ"
+  title="Frequently Asked Questions"
+  description="Direct answers aligned with the confirmed Reward Economy Platform specification."
+  altBackground
+>
+  <div class="mx-auto max-w-3xl space-y-3" data-faq-accordion>
+    {FAQ_ITEMS.map((item, idx) => {
+      const panelId = `faq-panel-${item.id}`;
+      const buttonId = `faq-button-${item.id}`;
+      const isFirst = idx === 0;
+      return (
+        <div class="border-border bg-surface overflow-hidden rounded-2xl border">
+          <h3>
+            <button
+              type="button"
+              id={buttonId}
+              data-faq-trigger
+              aria-expanded={isFirst ? 'true' : 'false'}
+              aria-controls={panelId}
+              class="text-text-primary hover:bg-surface-raised/60 focus-visible:outline-primary flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] sm:px-6"
+            >
+              <span>{item.question}</span>
+              <Icon
+                name="chevron-down"
+                size={18}
+                class:list={[
+                  'text-text-secondary transition-transform duration-200',
+                  isFirst && 'rotate-180',
+                ]}
+              />
+            </button>
+          </h3>
+          <div
+            id={panelId}
+            role="region"
+            aria-labelledby={buttonId}
+            class:list={['border-border/60 border-t px-5 py-4 sm:px-6', !isFirst && 'hidden']}
+            data-faq-panel
+          >
+            <p class="text-text-secondary text-sm leading-relaxed sm:text-base">{item.answer}</p>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</Section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-faq-trigger]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const panelId = btn.getAttribute('aria-controls');
+      if (!panelId) return;
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      const next = !isExpanded;
+      btn.setAttribute('aria-expanded', String(next));
+      panel.classList.toggle('hidden', !next);
+      btn.querySelector('svg')?.classList.toggle('rotate-180', next);
+    });
+  });
+</script>

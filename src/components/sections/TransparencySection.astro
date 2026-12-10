@@ -1,0 +1,83 @@
+---
+import Card from '@/components/ui/Card.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Section from '@/components/ui/Section.astro';
+import StatusBadge from '@/components/ui/StatusBadge.astro';
+
+const ledgers = [
+  {
+    name: 'Revenue Ledger',
+    detail:
+      'Tracks ad network, format, GEO, season ID, and Estimated / Confirmed / Settled status.',
+  },
+  {
+    name: 'Gameplay Points Ledger',
+    detail: 'Records validated session, level, and milestone Reward Points separately from ads.',
+  },
+  {
+    name: 'Contribution Ledger',
+    detail: 'Computes per-game shares and proportional player reward allocations.',
+  },
+  {
+    name: 'Token & Payout Ledgers',
+    detail: 'Logs seasonal issuance events, Lucky Reward claims/rollovers, and TON payouts.',
+  },
+];
+---
+
+<Section
+  id="transparency"
+  eyebrow="Transparency & Accounting"
+  title="Separate Auditable Ledgers by Design"
+  description="Every stage from ad network settlement to seasonal token issuance is tracked in immutable accounting records—no silent overwrites and no fabricated metrics."
+  altBackground
+>
+  <div class="grid gap-6 lg:grid-cols-12">
+    <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+      {ledgers.map((ledger) => (
+        <Card padding="md">
+          <div class="flex items-center gap-2.5">
+            <Icon name="ledger" size={18} class="text-secondary" />
+            <h3 class="text-base font-semibold">{ledger.name}</h3>
+          </div>
+          <p class="text-text-secondary mt-2.5 text-sm leading-relaxed">{ledger.detail}</p>
+        </Card>
+      ))}
+    </div>
+
+    <!-- Future Public Analytics Dashboard Placeholder (Phase 2A) -->
+    <div class="lg:col-span-5">
+      <Card padding="lg" accent="primary" class="flex h-full flex-col justify-between">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg font-bold">Public Analytics Dashboard</h3>
+            <StatusBadge status="planned" />
+          </div>
+          <p class="text-text-secondary mt-3 text-sm leading-relaxed">
+            Scheduled for <strong class="text-text-primary">Phase 2A</strong> after core backend
+            ledgers are operational. No live dashboard or synthetic statistics are published prior
+            to verified production settlement.
+          </p>
+          <ul class="text-text-secondary mt-4 space-y-2 text-xs">
+            <li class="flex items-center gap-2">
+              <Icon name="shield" size={15} class="text-primary" />
+              Aggregated settled revenue &amp; Reward Pool totals
+            </li>
+            <li class="flex items-center gap-2">
+              <Icon name="shield" size={15} class="text-primary" />
+              Game-level contribution &amp; seasonal issuance history
+            </li>
+            <li class="flex items-center gap-2">
+              <Icon name="shield" size={15} class="text-primary" />
+              Privacy-preserving reporting (zero personal player data exposed)
+            </li>
+          </ul>
+        </div>
+        <p class="border-border/80 bg-bg-alt text-text-secondary mt-6 rounded-xl border px-3.5 py-2.5 text-xs">
+          Future Feature Placeholder — Dashboard links will activate once live settled seasons
+          begin.
+        </p>
+      </Card>
+    </div>
+  </div>
+</Section>

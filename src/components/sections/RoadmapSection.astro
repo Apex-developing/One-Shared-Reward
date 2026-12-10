@@ -1,0 +1,41 @@
+---
+import Card from '@/components/ui/Card.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Section from '@/components/ui/Section.astro';
+import StatusBadge from '@/components/ui/StatusBadge.astro';
+import { ROADMAP_MILESTONES } from '@/content/roadmap';
+---
+
+<Section
+  id="roadmap"
+  eyebrow="Development Roadmap"
+  title="Phased Execution Driven by Real Validation"
+  description="Expansion into token payouts, ecosystem utility, and third-party developer SDKs is gated on proving game retention, traffic quality, and advertising economics first."
+>
+  <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    {ROADMAP_MILESTONES.map((milestone) => (
+      <Card padding="lg" class="flex flex-col justify-between" as="article">
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-primary font-display text-xs font-bold tracking-wider uppercase">
+              {milestone.phase}
+            </span>
+            <StatusBadge status={milestone.status} />
+          </div>
+          <h3 class="mt-3 text-lg font-bold">{milestone.title}</h3>
+          {milestone.date && <p class="text-text-secondary mt-1 text-xs">{milestone.date}</p>}
+          <p class="text-text-secondary mt-2.5 text-sm leading-relaxed">{milestone.description}</p>
+        </div>
+
+        <ul class="border-border/70 mt-5 space-y-1.5 border-t pt-4">
+          {milestone.deliverables.map((item) => (
+            <li class="text-text-secondary flex items-start gap-2 text-xs">
+              <Icon name="check" size={14} class="text-secondary mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    ))}
+  </div>
+</Section>

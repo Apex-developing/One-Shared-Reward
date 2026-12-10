@@ -1,0 +1,248 @@
+---
+import Card from '@/components/ui/Card.astro';
+import Section from '@/components/ui/Section.astro';
+import { REVENUE_STATUS_DEFINITIONS, TOKENOMICS_CONFIG } from '@/content/tokenomics';
+import { calculateRevenue, formatTokens, formatUsd } from '@/lib/revenue';
+
+const defaultExample = calculateRevenue(10_000);
+const feePct = Math.round(TOKENOMICS_CONFIG.revenueAllocation.platformFeeShare * 100);
+const reservePct = Math.round(TOKENOMICS_CONFIG.revenueAllocation.operatingReserveShare * 100);
+const poolPct = Math.round(TOKENOMICS_CONFIG.revenueAllocation.rewardPoolShare * 100);
+---
+
+<Section
+  id="revenue-waterfall"
+  eyebrow="Revenue Waterfall"
+  title="Transparent Gross Revenue Allocation"
+  description="Every dollar of settled gross advertising revenue—measured after ad network deductions—follows a fixed three-part allocation before seasonal rewards are calculated."
+>
+  <div class="grid gap-8 lg:grid-cols-12">
+    <!-- Left: Allocation Breakdown & Visual Waterfall Bar -->
+    <div class="space-y-6 lg:col-span-6">
+      <Card padding="lg">
+        <h3 class="text-xl font-bold">Confirmed Allocation Model</h3>
+        <p class="text-text-secondary mt-2 text-sm">
+          Formula: <code class="text-secondary">Reward Pool = Settled Gross Revenue × 0.75</code>
+        </p>
+
+        <!-- Stacked Horizontal Bar -->
+        <div
+          class="bg-bg-alt border-border mt-6 flex h-5 w-full overflow-hidden rounded-full border"
+          role="img"
+          aria-label={`Revenue split bar: ${feePct}% Platform Fee, ${reservePct}% Operating Reserve, ${poolPct}% Reward Pool`}
+        >
+          <div class="bg-primary h-full" style={`width: ${feePct}%`}></div>
+          <div class="bg-gold h-full" style={`width: ${reservePct}%`}></div>
+          <div class="bg-secondary h-full" style={`width: ${poolPct}%`}></div>
+        </div>
+
+        <dl class="mt-6 space-y-3">
+          <div class="border-border/70 flex items-center justify-between border-b pb-3">
+            <dt class="flex items-center gap-2.5 text-sm font-medium">
+              <span class="bg-primary h-2.5 w-2.5 rounded-full" aria-hidden="true"></span>
+              Platform Fee
+            </dt>
+            <dd class="font-display text-base font-bold tabular-nums">{feePct}%</dd>
+          </div>
+          <div class="border-border/70 flex items-center justify-between border-b pb-3">
+            <dt class="flex items-center gap-2.5 text-sm font-medium">
+              <span class="bg-gold h-2.5 w-2.5 rounded-full" aria-hidden="true"></span>
+              Operating Reserve
+            </dt>
+            <dd class="font-display text-base font-bold tabular-nums">{reservePct}%</dd>
+          </div>
+          <div class="flex items-center justify-between">
+            <dt class="flex items-center gap-2.5 text-sm font-medium">
+              <span class="bg-secondary h-2.5 w-2.5 rounded-full" aria-hidden="true"></span>
+              Reward Pool
+            </dt>
+            <dd class="font-display text-secondary text-base font-bold tabular-nums">{poolPct}%</dd>
+          </div>
+        </dl>
+      </Card>
+
+      <!-- Revenue Status Accounting Rules -->
+      <Card padding="lg" accent="secondary">
+        <h3 class="text-lg font-bold">Only Settled Revenue Funds Rewards</h3>
+        <p class="text-text-secondary mt-1.5 text-sm">
+          Estimated advertising revenue is never treated as available for final payout.
+        </p>
+        <div class="mt-4 space-y-3">
+          {REVENUE_STATUS_DEFINITIONS.map((item) => (
+            <div class="border-border/70 bg-bg-alt rounded-xl border p-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-text-primary text-sm font-semibold">{item.status}</span>
+                <span
+                  class:list={[
+                    'rounded-full px-2.5 py-0.5 text-[11px] font-medium',
+                    item.usedForFinalIssuance
+                      ? 'bg-secondary/15 text-secondary'
+                      : 'bg-surface-raised text-text-secondary',
+                  ]}
+                >
+                  {item.usedForFinalIssuance
+                    ? 'Used for final issuance'
+                    : 'Monitoring only · Excluded'}
+                </span>
+              </div>
+              <p class="text-text-secondary mt-1.5 text-xs leading-relaxed">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </Card>
+    </div>
+
+    <!-- Right: Illustrative Revenue Calculator -->
+    <div class="lg:col-span-6">
+      <Card padding="lg" accent="primary" class="h-full">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xl font-bold">Illustrative Revenue Calculator</h3>
+          <span class="border-primary/40 bg-primary/15 text-primary rounded-full border px-2.5 py-0.5 text-xs font-medium">
+            Illustrative Only
+          </span>
+        </div>
+        <p class="text-text-secondary mt-2 text-sm">
+          Enter a hypothetical settled gross advertising revenue figure to inspect how the
+          configured percentages allocate funds. No live earnings or returns are implied.
+        </p>
+
+        <div class="mt-6">
+          <label for="gross-revenue-input" class="text-text-primary block text-sm font-medium">
+            Hypothetical Settled Gross Revenue (USD)
+          </label>
+          <div class="mt-2 flex flex-wrap items-center gap-3">
+            <div class="relative min-w-[200px] flex-1">
+              <span class="text-text-secondary pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-sm font-medium">
+                $
+              </span>
+              <input
+                id="gross-revenue-input"
+                type="number"
+                min="0"
+                step="100"
+                value="10000"
+                inputmode="decimal"
+                aria-describedby="calculator-disclaimer"
+                class="border-border bg-bg-alt text-text-primary focus:border-primary focus-visible:outline-primary w-full rounded-xl border py-2.5 pr-4 pl-8 font-sans text-base font-semibold tabular-nums focus:outline-none focus-visible:outline-2"
+              />
+            </div>
+
+            <div class="flex gap-2" role="group" aria-label="Preset revenue amounts">
+              {[1000, 10000, 50000].map((preset) => (
+                <button
+                  type="button"
+                  data-revenue-preset={preset}
+                  class="border-border bg-surface-raised text-text-secondary hover:border-primary/60 hover:text-text-primary focus-visible:outline-primary cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-medium tabular-nums transition-colors focus-visible:outline-2"
+                >
+                  ${preset.toLocaleString('en-US')}
+                </button>
+              ))}
+            </div>
+          </div>
+          <p id="calculator-input-error" class="text-gold mt-2 hidden text-xs" role="alert">
+            Please enter a valid non-negative number. Negative or invalid inputs default to $0.00.
+          </p>
+        </div>
+
+        <div class="border-border/80 bg-bg-alt mt-6 space-y-3 rounded-2xl border p-4 sm:p-5">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-text-secondary">Platform Fee ({feePct}%)</span>
+            <span id="calc-platform-fee" class="font-display font-semibold tabular-nums">
+              {formatUsd(defaultExample.platformFee)}
+            </span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-text-secondary">Operating Reserve ({reservePct}%)</span>
+            <span id="calc-operating-reserve" class="font-display font-semibold tabular-nums">
+              {formatUsd(defaultExample.operatingReserve)}
+            </span>
+          </div>
+          <div class="border-border flex items-center justify-between border-t pt-3 text-base">
+            <span class="text-text-primary font-semibold">Reward Pool ({poolPct}%)</span>
+            <span
+              id="calc-reward-pool"
+              class="font-display text-secondary text-lg font-bold tabular-nums"
+            >
+              {formatUsd(defaultExample.rewardPool)}
+            </span>
+          </div>
+        </div>
+
+        <div class="border-border/80 bg-bg-alt mt-4 space-y-2.5 rounded-2xl border p-4 sm:p-5">
+          <p class="text-text-secondary text-xs font-semibold tracking-wider uppercase">
+            Resulting Reward Pool Split &amp; Accounting Issuance
+          </p>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-text-secondary">Contribution Rewards (95% of Pool)</span>
+            <span id="calc-contribution" class="font-semibold tabular-nums">
+              {formatUsd(defaultExample.contributionRewards)}
+            </span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-text-secondary">Lucky Rewards (5% of Pool: 2.5% / 1.5% / 1%)</span>
+            <span id="calc-lucky" class="text-gold font-semibold tabular-nums">
+              {formatUsd(defaultExample.luckyRewards)}
+            </span>
+          </div>
+          <div class="border-border/70 flex items-center justify-between border-t pt-2.5 text-sm">
+            <span class="text-text-secondary">
+              Illustrative Token Issuance (at $0.01 reference price)
+            </span>
+            <span id="calc-tokens" class="font-display text-primary font-bold tabular-nums">
+              {formatTokens(defaultExample.illustrativeTokenIssuance)} tokens
+            </span>
+          </div>
+        </div>
+
+        <p id="calculator-disclaimer" class="text-text-secondary mt-4 text-xs leading-relaxed">
+          Illustrative calculation only. Actual distributions depend strictly on settled advertising
+          revenue received, validated gameplay contributions, and published seasonal rules.
+        </p>
+      </Card>
+    </div>
+  </div>
+</Section>
+
+<script>
+  import { calculateRevenue, formatTokens, formatUsd } from '@/lib/revenue';
+
+  const input = document.getElementById('gross-revenue-input') as HTMLInputElement | null;
+  const errorEl = document.getElementById('calculator-input-error');
+  const feeEl = document.getElementById('calc-platform-fee');
+  const reserveEl = document.getElementById('calc-operating-reserve');
+  const poolEl = document.getElementById('calc-reward-pool');
+  const contributionEl = document.getElementById('calc-contribution');
+  const luckyEl = document.getElementById('calc-lucky');
+  const tokensEl = document.getElementById('calc-tokens');
+
+  function updateCalculator(rawValue: string) {
+    const trimmed = rawValue.trim();
+    const parsed = trimmed === '' ? 0 : Number(trimmed);
+    const result = calculateRevenue(parsed);
+
+    if (errorEl) {
+      errorEl.classList.toggle('hidden', result.isValid || trimmed === '');
+    }
+
+    if (feeEl) feeEl.textContent = formatUsd(result.platformFee);
+    if (reserveEl) reserveEl.textContent = formatUsd(result.operatingReserve);
+    if (poolEl) poolEl.textContent = formatUsd(result.rewardPool);
+    if (contributionEl) contributionEl.textContent = formatUsd(result.contributionRewards);
+    if (luckyEl) luckyEl.textContent = formatUsd(result.luckyRewards);
+    if (tokensEl) tokensEl.textContent = `${formatTokens(result.illustrativeTokenIssuance)} tokens`;
+  }
+
+  input?.addEventListener('input', () => {
+    updateCalculator(input.value);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-revenue-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.revenuePreset ?? '10000';
+      if (input) {
+        input.value = value;
+        updateCalculator(value);
+      }
+    });
+  });
+</script>

@@ -1,0 +1,153 @@
+---
+import Card from '@/components/ui/Card.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Section from '@/components/ui/Section.astro';
+import { TOKENOMICS_CONFIG } from '@/content/tokenomics';
+
+const contribPct = Math.round(TOKENOMICS_CONFIG.rewardPoolSplit.contributionRewardsShare * 100);
+const luckyPct = Math.round(TOKENOMICS_CONFIG.rewardPoolSplit.luckyRewardsShare * 100);
+const firstPct = (TOKENOMICS_CONFIG.luckyPrizesOfRewardPool.firstPrizeShare * 100).toFixed(1);
+const secondPct = (TOKENOMICS_CONFIG.luckyPrizesOfRewardPool.secondPrizeShare * 100).toFixed(1);
+const thirdPct = (TOKENOMICS_CONFIG.luckyPrizesOfRewardPool.thirdPrizeShare * 100).toFixed(1);
+const claimDays = TOKENOMICS_CONFIG.accounting.luckyClaimPeriodDays;
+---
+
+<Section
+  id="reward-engine"
+  eyebrow="Reward Engine"
+  title="How the Reward Pool Is Distributed"
+  description="At the end of each accounting season, the finalized Reward Pool is split between deterministic Contribution Rewards and three seasonal Lucky Reward tiers."
+  altBackground
+>
+  <!-- 95% / 5% Split Overview -->
+  <Card padding="lg" class="mb-8">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h3 class="text-lg font-bold">Reward Pool Split</h3>
+        <p class="text-text-secondary text-sm">
+          100% of the finalized Reward Pool is allocated across two complementary reward engines.
+        </p>
+      </div>
+      <div class="flex items-center gap-6 text-sm">
+        <span class="flex items-center gap-2 font-semibold">
+          <span class="bg-secondary h-3 w-3 rounded-full" aria-hidden="true"></span>
+          Contribution: <span class="text-secondary tabular-nums">{contribPct}%</span>
+        </span>
+        <span class="flex items-center gap-2 font-semibold">
+          <span class="bg-gold h-3 w-3 rounded-full" aria-hidden="true"></span>
+          Lucky Rewards: <span class="text-gold tabular-nums">{luckyPct}%</span>
+        </span>
+      </div>
+    </div>
+
+    <div
+      class="bg-bg-alt border-border mt-5 flex h-5 w-full overflow-hidden rounded-full border"
+      role="img"
+      aria-label={`Reward Pool split: ${contribPct}% Contribution Rewards and ${luckyPct}% Lucky Rewards`}
+    >
+      <div class="bg-secondary h-full" style={`width: ${contribPct}%`}></div>
+      <div class="bg-gold h-full" style={`width: ${luckyPct}%`}></div>
+    </div>
+  </Card>
+
+  <div class="grid gap-6 lg:grid-cols-2">
+    <!-- Contribution Rewards (95%) -->
+    <Card padding="lg" accent="secondary" class="flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="border-secondary/40 bg-secondary/15 text-secondary flex h-10 w-10 items-center justify-center rounded-xl border">
+              <Icon name="pool" size={20} />
+            </span>
+            <div>
+              <h3 class="text-xl font-bold">Contribution Rewards</h3>
+              <p class="text-secondary text-sm font-semibold tabular-nums">
+                {contribPct}% of Reward Pool
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-text-secondary mt-4 text-sm leading-relaxed">
+          Allocated in two stages: first across participating games using weighted revenue and valid
+          gameplay shares, then proportionally among players based on validated Reward Points.
+        </p>
+
+        <ul class="text-text-secondary mt-5 space-y-2.5 text-sm">
+          <li class="flex items-start gap-2">
+            <Icon name="check" size={16} class="text-secondary mt-0.5" />
+            <span>
+              Reward Points measure validated gameplay activity (sessions, levels, daily returns,
+              milestones)—never paid directly per ad view.
+            </span>
+          </li>
+          <li class="flex items-start gap-2">
+            <Icon name="check" size={16} class="text-secondary mt-0.5" />
+            <span>
+              No special Power User multiplier: higher rewards strictly reflect higher valid
+              gameplay contribution.
+            </span>
+          </li>
+          <li class="flex items-start gap-2">
+            <Icon name="check" size={16} class="text-secondary mt-0.5" />
+            <span>
+              Automated activity and anti-fraud validation exclude invalid or synthetic traffic.
+            </span>
+          </li>
+        </ul>
+      </div>
+    </Card>
+
+    <!-- Lucky Rewards (5%) -->
+    <Card padding="lg" accent="gold" class="flex flex-col justify-between">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="border-gold/40 bg-gold/15 text-gold flex h-10 w-10 items-center justify-center rounded-xl border">
+            <Icon name="trophy" size={20} />
+          </span>
+          <div>
+            <h3 class="text-xl font-bold">Lucky Rewards</h3>
+            <p class="text-gold text-sm font-semibold tabular-nums">
+              {luckyPct}% of entire Reward Pool
+            </p>
+          </div>
+        </div>
+
+        <p class="text-text-secondary mt-4 text-sm leading-relaxed">
+          Awarded via a seasonal random draw across three fixed tiers. All percentages below are
+          calculated as a share of the <strong class="text-text-primary">entire Reward Pool</strong>
+          .
+        </p>
+
+        <div class="mt-5 grid grid-cols-3 gap-3">
+          <div class="border-gold/40 bg-bg-alt rounded-xl border p-3 text-center">
+            <p class="text-gold font-display text-lg font-bold tabular-nums">{firstPct}%</p>
+            <p class="text-text-primary mt-0.5 text-xs font-medium">First Prize</p>
+          </div>
+          <div class="border-border bg-bg-alt rounded-xl border p-3 text-center">
+            <p class="text-text-primary font-display text-lg font-bold tabular-nums">
+              {secondPct}%
+            </p>
+            <p class="text-text-secondary mt-0.5 text-xs font-medium">Second Prize</p>
+          </div>
+          <div class="border-border bg-bg-alt rounded-xl border p-3 text-center">
+            <p class="text-text-primary font-display text-lg font-bold tabular-nums">{thirdPct}%</p>
+            <p class="text-text-secondary mt-0.5 text-xs font-medium">Third Prize</p>
+          </div>
+        </div>
+
+        <div class="border-border/80 bg-bg-alt mt-5 rounded-xl border p-3.5 text-xs leading-relaxed">
+          <p class="text-text-primary font-semibold">
+            {claimDays}-Calendar-Day Claim Window &amp; Tier Rollover
+          </p>
+          <p class="text-text-secondary mt-1">
+            Winners have {claimDays} calendar days to claim their prize. Unclaimed prizes are not
+            redistributed within the same season; they roll over to the corresponding prize tier in
+            the following season. Final draw verification and eligibility rules will be published
+            prior to activation.
+          </p>
+        </div>
+      </div>
+    </Card>
+  </div>
+</Section>

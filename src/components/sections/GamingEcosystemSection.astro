@@ -1,0 +1,58 @@
+---
+import PlatformCard from '@/components/sections/PlatformCard.astro';
+import Section from '@/components/ui/Section.astro';
+import { GAMING_PLATFORMS } from '@/content/platforms';
+---
+
+<Section
+  id="ecosystem"
+  eyebrow="Multi-Game Architecture"
+  title="Independent Platforms. One Shared Economy."
+  description="Each hexagonal platform groups multiple casual games under a unified Telegram player identity. Players earn Reward Points across titles while settled advertising revenue converges into a single global Reward Pool."
+  altBackground
+>
+  <div class="border-border/80 bg-surface/60 mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-xs sm:text-sm">
+    <p class="text-text-secondary">
+      <strong class="text-text-primary font-semibold">Portfolio Notice:</strong> The initial launch
+      targets 3–5 proprietary casual games. Platform groupings and game previews below are clearly
+      labeled placeholder records until final titles and screenshots are published.
+    </p>
+    <span class="text-secondary shrink-0 font-medium tabular-nums">
+      {GAMING_PLATFORMS.length} Platforms ·{' '}
+      {GAMING_PLATFORMS.reduce((sum, p) => sum + p.games.length, 0)} Placeholder Titles
+    </span>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-1">
+    {GAMING_PLATFORMS.map((platform, idx) => (
+      <PlatformCard platform={platform} defaultOpen={idx === 0} />
+    ))}
+  </div>
+</Section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-platform-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('aria-controls');
+      if (!targetId) return;
+      const panel = document.getElementById(targetId);
+      if (!panel) return;
+
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      const nextExpanded = !isExpanded;
+      btn.setAttribute('aria-expanded', String(nextExpanded));
+      panel.classList.toggle('hidden', !nextExpanded);
+
+      const labelSpan = btn.querySelector('span');
+      const icon = btn.querySelector('svg');
+      if (labelSpan) {
+        const count = panel.querySelectorAll('article').length;
+        const unit = count === 1 ? '1 game' : `${count} games`;
+        labelSpan.textContent = nextExpanded ? 'Hide associated games' : `View ${unit}`;
+      }
+      if (icon) {
+        icon.classList.toggle('rotate-180', nextExpanded);
+      }
+    });
+  });
+</script>

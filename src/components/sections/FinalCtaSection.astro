@@ -1,0 +1,38 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Card from '@/components/ui/Card.astro';
+import Container from '@/components/ui/Container.astro';
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<section class="bg-bg py-16 sm:py-20" aria-labelledby="final-cta-heading">
+  <Container>
+    <Card
+      accent="primary"
+      padding="lg"
+      class="hex-grid-backdrop relative overflow-hidden text-center sm:p-12"
+    >
+      <div class="mx-auto max-w-2xl">
+        <p class="text-secondary text-xs font-semibold tracking-[0.14em] uppercase">
+          Built for Sustainable Game Economies
+        </p>
+        <h2 id="final-cta-heading" class="mt-3 text-3xl leading-tight font-bold sm:text-4xl">
+          Inspect the Economics Before Launch
+        </h2>
+        <p class="text-text-secondary mt-4 text-base leading-relaxed">
+          Review the illustrative revenue waterfall calculator, platform architecture, and phased
+          validation roadmap designed around settled advertising revenue.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <Button href="#revenue-waterfall" variant="primary" size="lg" dataEvent="final_calc_cta">
+            Open Revenue Calculator
+            <Icon name="arrow-right" size={18} />
+          </Button>
+          <Button href="#top" variant="secondary" size="lg" dataEvent="final_top_cta">
+            Replay 3D Ecosystem
+          </Button>
+        </div>
+      </div>
+    </Card>
+  </Container>
+</section>

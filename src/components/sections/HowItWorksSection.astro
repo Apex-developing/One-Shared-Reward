@@ -1,0 +1,30 @@
+---
+import Card from '@/components/ui/Card.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Section from '@/components/ui/Section.astro';
+import { HOW_IT_WORKS_STEPS } from '@/content/howItWorks';
+---
+
+<Section
+  id="how-it-works"
+  eyebrow="How It Works"
+  title="From Gameplay Activity to Seasonal Rewards"
+  description="Core gameplay remains accessible without watching ads. Advertising revenue is reconciled separately and converted into a transparent seasonal Reward Pool."
+>
+  <ol class="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
+    {HOW_IT_WORKS_STEPS.map((step) => (
+      <li class="flex">
+        <Card interactive class="flex w-full flex-col">
+          <div class="flex items-center justify-between">
+            <span class="border-primary/40 bg-primary/15 text-primary font-display inline-flex h-8 w-8 items-center justify-center rounded-lg border text-sm font-bold tabular-nums">
+              {step.stepNumber}
+            </span>
+            <Icon name={step.icon} size={20} class="text-secondary" />
+          </div>
+          <h3 class="mt-4 text-lg font-semibold">{step.title}</h3>
+          <p class="text-text-secondary mt-2 text-sm leading-relaxed">{step.description}</p>
+        </Card>
+      </li>
+    ))}
+  </ol>
+</Section>

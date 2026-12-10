@@ -1,0 +1,88 @@
+---
+import Card from '@/components/ui/Card.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Section from '@/components/ui/Section.astro';
+import { TOKENOMICS_CONFIG } from '@/content/tokenomics';
+
+const {
+  referencePriceUsd,
+  seasonDurationIllustrativeDays,
+  initialBlockchain,
+  initialDistributionPlatform,
+} = TOKENOMICS_CONFIG.accounting;
+---
+
+<Section
+  id="tokenomics"
+  eyebrow="Tokenomics"
+  title="Revenue-Backed Seasonal Issuance"
+  description="Seasonal token issuance scales directly with settled advertising revenue rather than arbitrary emissions or speculative promises."
+>
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+    <Card padding="md">
+      <p class="text-text-secondary text-xs font-medium uppercase">Initial Blockchain</p>
+      <p class="font-display text-text-primary mt-2 text-2xl font-bold">{initialBlockchain}</p>
+      <p class="text-text-secondary mt-2 text-sm">
+        Selected for native compatibility with {initialDistributionPlatform}.
+      </p>
+    </Card>
+
+    <Card padding="md">
+      <p class="text-text-secondary text-xs font-medium uppercase">Accounting Reference Price</p>
+      <p class="font-display text-primary mt-2 text-2xl font-bold tabular-nums">
+        ${referencePriceUsd.toFixed(2)}
+      </p>
+      <p class="text-text-secondary mt-2 text-sm">
+        Internal issuance parameter used to divide the finalized Reward Pool into seasonal tokens.
+      </p>
+    </Card>
+
+    <Card padding="md">
+      <p class="text-text-secondary text-xs font-medium uppercase">Seasonal Cycle (Illustrative)</p>
+      <p class="font-display text-secondary mt-2 text-2xl font-bold tabular-nums">
+        {seasonDurationIllustrativeDays} Days
+      </p>
+      <p class="text-text-secondary mt-2 text-sm">
+        Reconciled at season end from settled ad network receipts before updating balances.
+      </p>
+    </Card>
+
+    <Card padding="md">
+      <p class="text-text-secondary text-xs font-medium uppercase">Payout Architecture</p>
+      <p class="font-display text-gold mt-2 text-2xl font-bold">Threshold-Based</p>
+      <p class="text-text-secondary mt-2 text-sm">
+        Internal token balances accrue until eligible balances meet the defined payout threshold.
+      </p>
+    </Card>
+  </div>
+
+  <!-- Mandatory Reference Price & Financial Disclosure -->
+  <Card padding="lg" accent="gold" class="mt-8">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+      <span class="border-gold/40 bg-gold/15 text-gold flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border">
+        <Icon name="info" size={20} />
+      </span>
+      <div class="space-y-2 text-sm leading-relaxed">
+        <h3 class="text-text-primary text-base font-bold">
+          Important Accounting &amp; Transparency Notice
+        </h3>
+        <p class="text-text-secondary">
+          The{' '}
+          <strong class="text-text-primary">${referencePriceUsd.toFixed(2)} reference price</strong>
+          is strictly an internal accounting and issuance parameter (
+          <code class="text-secondary">
+            Season Issuance = Reward Pool / ${referencePriceUsd.toFixed(2)}
+          </code>
+          ). It is <strong class="text-text-primary">not</strong> a guaranteed market price,
+          exchange rate, redemption value, buyback commitment, or guarantee of secondary-market
+          liquidity.
+        </p>
+        <p class="text-text-secondary">
+          Because new tokens are issued seasonally based on settled advertising revenue, total
+          supply may increase over time. Final seasonal distributions depend on settled revenue,
+          validated gameplay activity, and applicable operating and compliance rules.
+        </p>
+      </div>
+    </div>
+  </Card>
+</Section>

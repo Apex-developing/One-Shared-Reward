@@ -1,0 +1,79 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { COMMUNITY_LINKS, NAV_LINKS, SITE_META } from '@/content/site';
+---
+
+<footer class="border-border bg-bg-alt border-t py-14 sm:py-16">
+  <Container>
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <a href="#top" class="inline-flex items-center gap-2.5">
+          <span class="border-primary/50 bg-surface flex h-9 w-9 items-center justify-center rounded-xl border">
+            <Icon name="hex" size={18} class="text-primary" />
+          </span>
+          <span class="font-display text-text-primary text-base font-bold">
+            {SITE_META.brandName}
+            <span class="text-text-secondary font-normal">{SITE_META.brandSuffix}</span>
+          </span>
+        </a>
+        <p class="text-text-secondary mt-4 max-w-md text-sm leading-relaxed">
+          Advertising-funded multi-game ecosystem designed for Telegram Mini Apps and TON. Seasonal
+          player rewards are funded exclusively by settled advertising revenue.
+        </p>
+        <p class="text-text-secondary/80 mt-4 text-xs leading-relaxed">
+          Disclosure: The $0.01 accounting reference price is an issuance parameter, not a
+          guaranteed market price, redemption value, or liquidity commitment.
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <h3 class="text-text-primary text-xs font-semibold tracking-[0.12em] uppercase">
+          Navigation
+        </h3>
+        <ul class="mt-4 space-y-2.5">
+          {NAV_LINKS.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-text-secondary hover:text-text-primary text-sm transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h3 class="text-text-primary text-xs font-semibold tracking-[0.12em] uppercase">
+          Documentation &amp; Architecture
+        </h3>
+        <ul class="mt-4 space-y-2.5">
+          {COMMUNITY_LINKS.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-text-secondary hover:text-text-primary text-sm transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="border-border bg-surface/60 mt-5 rounded-xl border p-3.5">
+          <p class="text-text-primary text-xs font-medium">Partner &amp; Legal Channels</p>
+          <p class="text-text-secondary mt-1 text-xs">
+            Official Telegram community, contact email, and jurisdiction legal notices will be
+            linked upon Phase 0 compliance sign-off (placeholder).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-border text-text-secondary mt-12 flex flex-col items-start justify-between gap-3 border-t pt-6 text-xs sm:flex-row sm:items-center">
+      <p>Reward Economy Platform — Specification v1.0 Architecture</p>
+      <p>Static Serverless Delivery · No Wallet Required</p>
+    </div>
+  </Container>
+</footer>

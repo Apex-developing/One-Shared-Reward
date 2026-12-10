@@ -1,21 +1,34 @@
 ---
-import '@/styles/global.css';
+import SiteFooter from '@/components/layout/SiteFooter.astro';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import EconomicLoopSection from '@/components/sections/EconomicLoopSection.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import FinalCtaSection from '@/components/sections/FinalCtaSection.astro';
+import GamingEcosystemSection from '@/components/sections/GamingEcosystemSection.astro';
+import HeroSection from '@/components/sections/HeroSection.astro';
+import HowItWorksSection from '@/components/sections/HowItWorksSection.astro';
+import RevenueWaterfallSection from '@/components/sections/RevenueWaterfallSection.astro';
+import RewardEngineSection from '@/components/sections/RewardEngineSection.astro';
+import RoadmapSection from '@/components/sections/RoadmapSection.astro';
+import TokenomicsSection from '@/components/sections/TokenomicsSection.astro';
+import TransparencySection from '@/components/sections/TransparencySection.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Reward Economy Platform</title>
-  </head>
-  <body>
-    <main class="flex min-h-screen items-center justify-center px-6">
-      <div class="text-center">
-        <h1 class="text-3xl font-semibold tracking-tight">Reward Economy Platform</h1>
-        <p class="mt-3 text-slate-400">Foundation initialized.</p>
-      </div>
-    </main>
-  </body>
-</html>
+<BaseLayout>
+  <SiteHeader />
+  <main id="main-content">
+    <HeroSection />
+    <GamingEcosystemSection />
+    <HowItWorksSection />
+    <EconomicLoopSection />
+    <RevenueWaterfallSection />
+    <RewardEngineSection />
+    <TokenomicsSection />
+    <TransparencySection />
+    <RoadmapSection />
+    <FaqSection />
+    <FinalCtaSection />
+  </main>
+  <SiteFooter />
+</BaseLayout>

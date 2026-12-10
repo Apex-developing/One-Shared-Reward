@@ -1,0 +1,64 @@
+---
+import GameCard from '@/components/sections/GameCard.astro';
+import Card from '@/components/ui/Card.astro';
+import Icon from '@/components/ui/Icon.astro';
+import StatusBadge from '@/components/ui/StatusBadge.astro';
+import type { GamingPlatform } from '@/types/content';
+
+export interface Props {
+  platform: GamingPlatform;
+  defaultOpen?: boolean;
+}
+
+const { platform, defaultOpen = false } = Astro.props;
+const gamesPanelId = `platform-games-${platform.id}`;
+const gameCountLabel = platform.games.length === 1 ? '1 Game' : `${platform.games.length} Games`;
+---
+
+<Card accent={platform.accent} padding="lg" class="flex flex-col" as="article">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="border-border bg-surface-raised flex h-11 w-11 items-center justify-center rounded-xl border">
+        <Icon name="hex" size={22} class="text-primary" />
+      </div>
+      <div>
+        <h3 class="text-xl font-bold">{platform.name}</h3>
+        <p class="text-text-secondary text-xs font-medium tabular-nums">{gameCountLabel}</p>
+      </div>
+    </div>
+    <StatusBadge status={platform.status} />
+  </div>
+
+  <p class="text-text-secondary mt-4 text-sm leading-relaxed">{platform.description}</p>
+
+  <div class="mt-5">
+    <button
+      type="button"
+      data-platform-toggle
+      aria-expanded={defaultOpen ? 'true' : 'false'}
+      aria-controls={gamesPanelId}
+      class="border-border bg-surface-raised text-text-primary hover:border-primary/60 focus-visible:outline-primary inline-flex w-full cursor-pointer items-center justify-between rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+    >
+      <span>{defaultOpen ? 'Hide associated games' : `View ${gameCountLabel.toLowerCase()}`}</span>
+      <Icon
+        name="chevron-down"
+        size={18}
+        class:list={['transition-transform duration-200', defaultOpen && 'rotate-180']}
+      />
+    </button>
+  </div>
+
+  <div
+    id={gamesPanelId}
+    class:list={['mt-5 grid gap-4 sm:grid-cols-2', !defaultOpen && 'hidden']}
+    data-platform-games-panel
+  >
+    {platform.games.length > 0 ? (
+      platform.games.map((game) => <GameCard game={game} />)
+    ) : (
+      <p class="text-text-secondary border-border col-span-full rounded-xl border border-dashed p-4 text-sm">
+        Games for this platform are currently in planning.
+      </p>
+    )}
+  </div>
+</Card>
