@@ -4,12 +4,12 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'src'),
-      '@/components': resolve(__dirname, 'src/components'),
-      '@/lib': resolve(__dirname, 'src/lib'),
-      '@/content': resolve(__dirname, 'src/content'),
-      '@/styles': resolve(__dirname, 'src/styles'),
-      '@/types': resolve(__dirname, 'src/types'),
+      '@': resolve(import.meta.dirname, 'src'),
+      '@/components': resolve(import.meta.dirname, 'src/components'),
+      '@/lib': resolve(import.meta.dirname, 'src/lib'),
+      '@/content': resolve(import.meta.dirname, 'src/content'),
+      '@/styles': resolve(import.meta.dirname, 'src/styles'),
+      '@/types': resolve(import.meta.dirname, 'src/types'),
     },
   },
   test: {

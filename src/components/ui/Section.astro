@@ -1,0 +1,55 @@
+---
+import Container from '@/components/ui/Container.astro';
+
+export interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  altBackground?: boolean;
+  align?: 'left' | 'center';
+  class?: string;
+}
+
+const {
+  id,
+  eyebrow,
+  title,
+  description,
+  altBackground = false,
+  align = 'left',
+  class: className = '',
+} = Astro.props;
+
+const headingId = id ? `${id}-heading` : undefined;
+const alignClasses = align === 'center' ? 'mx-auto text-center max-w-2xl' : 'max-w-3xl';
+---
+
+<section
+  id={id}
+  aria-labelledby={headingId}
+  class:list={[
+    'py-20 sm:py-24 lg:py-28',
+    altBackground ? 'bg-bg-alt border-border/60 border-y' : 'bg-bg',
+    className,
+  ]}
+>
+  <Container>
+    <div class={alignClasses}>
+      {eyebrow && (
+        <p class="text-secondary mb-3 text-xs font-semibold tracking-[0.14em] uppercase">
+          {eyebrow}
+        </p>
+      )}
+      <h2 id={headingId} class="text-3xl leading-[1.15] font-bold sm:text-4xl">
+        {title}
+      </h2>
+      {description && (
+        <p class="text-text-secondary mt-4 text-base leading-relaxed sm:text-lg">{description}</p>
+      )}
+    </div>
+    <div class="mt-10 sm:mt-12">
+      <slot />
+    </div>
+  </Container>
+</section>

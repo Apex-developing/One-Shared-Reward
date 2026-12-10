@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#11182B" />
+  <rect x="24" y="24" width="592" height="312" rx="14" fill="#182238" stroke="#303D56" stroke-width="2" />
+  <circle cx="320" cy="164" r="76" stroke="#303D56" stroke-width="2" stroke-dasharray="6 6" />
+  <circle cx="320" cy="164" r="46" stroke="#E5BB70" stroke-width="2.5" />
+  <polygon points="320,136 344,150 344,178 320,192 296,178 296,150" fill="#202D46" stroke="#E5BB70" stroke-width="2" />
+  <circle cx="396" cy="164" r="10" fill="#5CCDBB" />
+  <circle cx="256" cy="122" r="8" fill="#8979EE" />
+  <text x="320" y="298" text-anchor="middle" fill="#A6B1C6" font-family="sans-serif" font-size="14" letter-spacing="2">PLACEHOLDER PREVIEW · ORBITAL RELAY</text>
+</svg>

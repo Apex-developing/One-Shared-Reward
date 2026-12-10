@@ -1,0 +1,13 @@
+---
+export interface Props {
+  class?: string;
+  narrow?: boolean;
+}
+
+const { class: className = '', narrow = false } = Astro.props;
+const widthClass = narrow ? 'max-w-4xl' : 'max-w-[80rem]';
+---
+
+<div class:list={['mx-auto w-full px-4 sm:px-6 lg:px-8', widthClass, className]}>
+  <slot />
+</div>

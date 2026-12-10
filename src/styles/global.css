@@ -1,12 +1,94 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
 
 :root {
   color-scheme: dark;
+
+  --color-bg: #0b1020;
+  --color-bg-alt: #11182b;
+  --color-surface: #182238;
+  --color-surface-raised: #202d46;
+  --color-primary: #8979ee;
+  --color-secondary: #5ccdbb;
+  --color-gold: #e5bb70;
+  --color-text-primary: #f5f6fc;
+  --color-text-secondary: #a6b1c6;
+  --color-border: #303d56;
+
+  --container-max: 80rem;
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
 }
 
-body {
-  background-color: #0b1020;
-  color: #f5f6fc;
-  margin: 0;
-  min-height: 100vh;
+@theme {
+  --color-bg: #0b1020;
+  --color-bg-alt: #11182b;
+  --color-surface: #182238;
+  --color-surface-raised: #202d46;
+  --color-primary: #8979ee;
+  --color-secondary: #5ccdbb;
+  --color-gold: #e5bb70;
+  --color-text-primary: #f5f6fc;
+  --color-text-secondary: #a6b1c6;
+  --color-border: #303d56;
+
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+    color: var(--color-text-primary);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hex-grid-backdrop {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(137, 121, 238, 0.12), transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(92, 205, 187, 0.09), transparent 40%);
 }

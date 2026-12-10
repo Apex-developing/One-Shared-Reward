@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#11182B" />
+  <rect x="24" y="24" width="592" height="312" rx="14" fill="#182238" stroke="#303D56" stroke-width="2" />
+  <g stroke="#303D56" stroke-width="2" fill="#202D46">
+    <rect x="170" y="96" width="52" height="52" rx="8" />
+    <rect x="234" y="96" width="52" height="52" rx="8" stroke="#5CCDBB" />
+    <rect x="298" y="96" width="52" height="52" rx="8" />
+    <rect x="362" y="96" width="52" height="52" rx="8" stroke="#8979EE" />
+    <rect x="426" y="96" width="52" height="52" rx="8" />
+    <rect x="170" y="164" width="52" height="52" rx="8" stroke="#E5BB70" />
+    <rect x="234" y="164" width="52" height="52" rx="8" />
+    <rect x="298" y="164" width="52" height="52" rx="8" stroke="#5CCDBB" />
+    <rect x="362" y="164" width="52" height="52" rx="8" />
+    <rect x="426" y="164" width="52" height="52" rx="8" />
+  </g>
+  <text x="320" y="294" text-anchor="middle" fill="#A6B1C6" font-family="sans-serif" font-size="14" letter-spacing="2">PLACEHOLDER PREVIEW · DAILY CIPHER</text>
+</svg>

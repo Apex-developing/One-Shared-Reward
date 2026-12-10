@@ -1,0 +1,46 @@
+---
+export interface Props {
+  accent?: 'none' | 'primary' | 'secondary' | 'gold';
+  interactive?: boolean;
+  padding?: 'sm' | 'md' | 'lg';
+  class?: string;
+  as?: 'div' | 'article';
+}
+
+const {
+  accent = 'none',
+  interactive = false,
+  padding = 'md',
+  class: className = '',
+  as: Tag = 'div',
+} = Astro.props;
+
+const paddingClasses = {
+  sm: 'p-4 sm:p-5',
+  md: 'p-5 sm:p-6',
+  lg: 'p-6 sm:p-8',
+};
+
+const accentClasses = {
+  none: 'border-border',
+  primary: 'border-primary/40',
+  secondary: 'border-secondary/40',
+  gold: 'border-gold/40',
+};
+
+const hoverClasses = interactive
+  ? 'transition-all duration-200 hover:bg-surface-raised hover:border-primary/60 hover:-translate-y-0.5'
+  : '';
+---
+
+<Tag
+  class:list={[
+    'bg-surface rounded-2xl border',
+    accentClasses[accent],
+    paddingClasses[padding],
+    hoverClasses,
+    className,
+  ]}
+>
+  <slot />
+</Tag>

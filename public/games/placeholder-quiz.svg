@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#11182B" />
+  <rect x="24" y="24" width="592" height="312" rx="14" fill="#182238" stroke="#303D56" stroke-width="2" />
+  <rect x="140" y="88" width="360" height="44" rx="10" fill="#202D46" stroke="#5CCDBB" stroke-width="2" />
+  <rect x="140" y="150" width="170" height="44" rx="10" fill="#202D46" stroke="#303D56" stroke-width="2" />
+  <rect x="330" y="150" width="170" height="44" rx="10" fill="#202D46" stroke="#8979EE" stroke-width="2" />
+  <rect x="140" y="212" width="170" height="44" rx="10" fill="#202D46" stroke="#303D56" stroke-width="2" />
+  <rect x="330" y="212" width="170" height="44" rx="10" fill="#202D46" stroke="#303D56" stroke-width="2" />
+  <text x="320" y="302" text-anchor="middle" fill="#A6B1C6" font-family="sans-serif" font-size="14" letter-spacing="2">PLACEHOLDER PREVIEW · PULSE QUIZ</text>
+</svg>

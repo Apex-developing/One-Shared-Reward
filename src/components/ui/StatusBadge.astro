@@ -1,0 +1,46 @@
+---
+import type { EcosystemStatus, RoadmapStatus } from '@/types/content';
+
+export interface Props {
+  status: EcosystemStatus | RoadmapStatus;
+  class?: string;
+}
+
+const { status, class: className = '' } = Astro.props;
+
+const config: Record<EcosystemStatus | RoadmapStatus, { label: string; classes: string }> = {
+  live: {
+    label: 'Live',
+    classes: 'bg-secondary/15 text-secondary border-secondary/35',
+  },
+  completed: {
+    label: 'Completed',
+    classes: 'bg-secondary/15 text-secondary border-secondary/35',
+  },
+  development: {
+    label: 'In Development',
+    classes: 'bg-primary/15 text-primary border-primary/35',
+  },
+  'in-progress': {
+    label: 'In Progress',
+    classes: 'bg-primary/15 text-primary border-primary/35',
+  },
+  planned: {
+    label: 'Planned',
+    classes: 'bg-surface-raised text-text-secondary border-border',
+  },
+};
+
+const current = config[status];
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium tracking-wide',
+    current.classes,
+    className,
+  ]}
+>
+  <span class="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true"></span>
+  {current.label}
+</span>
