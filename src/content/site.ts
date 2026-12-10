@@ -4,7 +4,7 @@ export const SITE_META = {
   title: 'Reward Economy Platform — Shared Infrastructure for Ad-Funded Games',
   description:
     'Multiple independent gaming platforms connected to one shared Reward Pool. Advertising revenue transformed into transparent seasonal player rewards on TON.',
-  canonicalBase: 'https://reward-economy-platform.example',
+  canonicalBase: 'https://apex-developing.github.io/One-Shared-Reward',
   ogImage: '/og-preview.svg',
 } as const;
 

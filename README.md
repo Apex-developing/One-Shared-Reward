@@ -1,4 +1,4 @@
-# Reward Economy Landing (`reward-economy-landing`)
+# One Shared Reward (`One-Shared-Reward`)
 
 Investor- and partner-facing static landing page for **Reward Economy Platform** — an advertising-funded multi-game ecosystem where participating games contribute to a shared Reward Pool and seasonal rewards.
 
